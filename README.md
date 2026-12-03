@@ -1,8 +1,8 @@
 # OphthFlowBench
-
-Download the Oph-RL model from [Hugging Face](https://huggingface.co/amorzzzz/Oph-RL).
-
-The OphthFlowBench dataset is coming soon.
+> Official repository for the MICCAI 2026 paper OphthFlowBench: A Unified Ophthalmology Multimodal Benchmark with Workflow-Aligned
+> Evaluation.
+model: [Hugging Face](https://huggingface.co/amorzzzz/Oph-RL).
+dataset: coming soon.
 
 ## Installation
 
