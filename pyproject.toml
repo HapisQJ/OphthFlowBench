@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ophthflowbench-eval"
+version = "0.1.0"
+description = "Unified OphthFlowBench evaluation for local and API multimodal models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=9"]
+
+[project.optional-dependencies]
+vllm = [
+    "vllm==0.15.1",
+    "transformers==4.57.6",
+    "qwen-vl-utils==0.0.14",
+    "mistral-common[image]==1.9.0",
+]
+transformers = [
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "transformers==4.57.6",
+    "accelerate==1.12.0",
+    "sentencepiece",
+]
+api = ["openai==2.16.0"]
+zhipu = ["zai-sdk==0.2.2"]
+
+[project.scripts]
+ophthflowbench = "ophthflowbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ophthflowbench*"]
+
+[tool.setuptools.package-data]
+"ophthflowbench._vendor.huatuo" = ["README.md", "LICENSE.Apache-2.0"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["ophthflowbench/_vendor"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
